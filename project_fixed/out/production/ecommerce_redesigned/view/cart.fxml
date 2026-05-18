@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.CartController"
+      stylesheets="@/style.css"
+      style="-fx-background-color: #0d1117; -fx-min-width: 800; -fx-min-height: 540;">
+
+    <!-- ══ Sidebar ══ -->
+    <VBox style="-fx-background-color: #161b22; -fx-border-color: transparent #21262d transparent transparent; -fx-border-width: 1; -fx-min-width: 220; -fx-pref-width: 220; -fx-padding: 28 10;" spacing="4">
+        <Label text="🛍 ShopAdmin" style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #58d9c4;"/>
+        <Label text="E-Commerce Manager" style="-fx-font-size: 11px; -fx-text-fill: #484f58; -fx-padding: 0 0 18 0;"/>
+
+        <Label text="NAVIGATION" style="-fx-font-size: 10px; -fx-text-fill: #484f58; -fx-font-weight: bold; -fx-padding: 0 6;"/>
+        <Region prefHeight="6"/>
+
+        <Button text="📦  Livraisons" onAction="#goToDashboard" styleClass="btn-nav"/>
+        <Button text="🛍  Produits" onAction="#goToProducts" styleClass="btn-nav"/>
+        <Button text="💳  Paiements"  onAction="#goHome" styleClass="btn-nav"/>
+        <Button text="🛒  Mon Panier" style="-fx-background-color: rgba(88,217,196,0.10); -fx-text-fill: #58d9c4; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 10 16; -fx-font-size: 13px; -fx-alignment: CENTER-LEFT; -fx-cursor: hand; -fx-pref-width: 195; -fx-font-weight: bold;"/>
+
+        <Region VBox.vgrow="ALWAYS"/>
+        <Separator/>
+        <Region prefHeight="8"/>
+        <Button text="⎋  Se déconnecter" onAction="#logout"
+                style="-fx-background-color: transparent; -fx-text-fill: #7d8590; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 10 16; -fx-font-size: 13px; -fx-alignment: CENTER-LEFT; -fx-cursor: hand; -fx-pref-width: 195;"/>
+    </VBox>
+
+    <!-- ══ Content ══ -->
+    <VBox HBox.hgrow="ALWAYS" spacing="0"
+          style="-fx-background-color: #0d1117; -fx-padding: 36 36;">
+
+        <!-- Header -->
+        <HBox alignment="CENTER-LEFT" spacing="16">
+            <VBox HBox.hgrow="ALWAYS">
+                <Label text="Mon Panier" styleClass="title"/>
+                <Label text="Gérez les articles de votre panier." style="-fx-text-fill: #7d8590; -fx-font-size: 13px;"/>
+            </VBox>
+            <Button text="🗑  Vider le panier" onAction="#clearCart" styleClass="btn-danger"/>
+        </HBox>
+
+        <Region prefHeight="22"/>
+
+        <!-- Table label -->
+        <Label text="ARTICLES DU PANIER" style="-fx-font-size: 10px; -fx-text-fill: #484f58; -fx-font-weight: bold;"/>
+        <Region prefHeight="8"/>
+
+        <!-- ══ Table ══ -->
+        <TableView fx:id="cartTable" VBox.vgrow="ALWAYS" prefHeight="280">
+            <columns>
+                <TableColumn fx:id="colId"       text="ID"       prefWidth="55">
+                    <cellValueFactory><PropertyValueFactory property="id"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colProduct"  text="Produit"  prefWidth="240">
+                    <cellValueFactory><PropertyValueFactory property="product"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colQuantity" text="Quantité" prefWidth="110">
+                    <cellValueFactory><PropertyValueFactory property="quantity"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colTotal"    text="Total (DT)" prefWidth="120">
+                    <cellValueFactory><PropertyValueFactory property="totalPrice"/></cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+
+        <Region prefHeight="20"/>
+
+        <!-- ══ Actions panel ══ -->
+        <VBox spacing="10"
+              style="-fx-background-color: #161b22; -fx-border-color: #21262d; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 18 20;">
+
+            <Label text="MODIFIER UN ARTICLE" style="-fx-font-size: 10px; -fx-text-fill: #484f58; -fx-font-weight: bold;"/>
+
+            <HBox spacing="12" alignment="CENTER-LEFT">
+                <TextField fx:id="quantityField" promptText="Nouvelle quantité" style="-fx-pref-width: 180;"/>
+                <Button text="✎ Modifier quantité" onAction="#updateQuantity" styleClass="btn-secondary"/>
+                <Button text="✕ Supprimer article" onAction="#removeItem" styleClass="btn-danger"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="← Retour" onAction="#goHome" styleClass="btn-secondary"/>
+            </HBox>
+        </VBox>
+
+    </VBox>
+</HBox>

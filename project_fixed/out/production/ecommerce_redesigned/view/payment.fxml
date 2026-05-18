@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.PaymentController"
+      stylesheets="@/style.css"
+      style="-fx-background-color: #0d1117; -fx-min-width: 800; -fx-min-height: 560;">
+
+    <!-- ══ Sidebar ══ -->
+    <VBox style="-fx-background-color: #161b22; -fx-border-color: transparent #21262d transparent transparent; -fx-border-width: 1; -fx-min-width: 220; -fx-pref-width: 220; -fx-padding: 28 10;" spacing="4">
+        <Label text="🛍 ShopAdmin" style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #58d9c4;"/>
+        <Label text="E-Commerce Manager" style="-fx-font-size: 11px; -fx-text-fill: #484f58; -fx-padding: 0 0 18 0;"/>
+
+        <Label text="NAVIGATION" style="-fx-font-size: 10px; -fx-text-fill: #484f58; -fx-font-weight: bold; -fx-padding: 0 6;"/>
+        <Region prefHeight="6"/>
+
+        <!-- Chaque bouton pointe vers la bonne page -->
+        <Button text="📦  Livraisons"  onAction="#goToDashboard" styleClass="btn-nav"/>
+        <Button text="🛍  Produits"    onAction="#goToProducts"  styleClass="btn-nav"/>
+        <!-- Paiements = page active → style surligné, sans onAction -->
+        <Button text="💳  Paiements"
+                style="-fx-background-color: rgba(88,217,196,0.10); -fx-text-fill: #58d9c4; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 10 16; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-cursor: hand; -fx-pref-width: 195; -fx-font-weight: bold;"/>
+
+        <Region VBox.vgrow="ALWAYS"/>
+        <Separator/>
+        <Region prefHeight="8"/>
+        <Button text="⎋  Se déconnecter" onAction="#logout"
+                style="-fx-background-color: transparent; -fx-text-fill: #7d8590; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 10 16; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-cursor: hand; -fx-pref-width: 195;"/>
+    </VBox>
+
+    <!-- ══ Content ══ -->
+    <VBox HBox.hgrow="ALWAYS" spacing="0"
+          style="-fx-background-color: #0d1117; -fx-padding: 36 36;">
+
+        <!-- Header -->
+        <HBox alignment="CENTER_LEFT" spacing="16">
+            <VBox HBox.hgrow="ALWAYS" spacing="4">
+                <Label text="Gestion des Paiements" styleClass="title"/>
+                <Label text="Enregistrez, validez et suivez tous les paiements." style="-fx-text-fill: #7d8590; -fx-font-size: 13px;"/>
+            </VBox>
+            <Button text="← Accueil" onAction="#goHome" styleClass="btn-secondary"/>
+        </HBox>
+
+        <Region prefHeight="22"/>
+
+        <Label text="HISTORIQUE DES PAIEMENTS" style="-fx-font-size: 10px; -fx-text-fill: #484f58; -fx-font-weight: bold;"/>
+        <Region prefHeight="8"/>
+
+        <!-- Table -->
+        <TableView fx:id="paymentTable" VBox.vgrow="ALWAYS" prefHeight="260">
+            <columns>
+                <TableColumn fx:id="colId"      text="ID"           prefWidth="55">
+                    <cellValueFactory><PropertyValueFactory property="id"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colMontant" text="Montant (DT)" prefWidth="130">
+                    <cellValueFactory><PropertyValueFactory property="montant"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colMethode" text="Méthode"      prefWidth="120">
+                    <cellValueFactory><PropertyValueFactory property="methode"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colStatut"  text="Statut"       prefWidth="120">
+                    <cellValueFactory><PropertyValueFactory property="statut"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colDate"    text="Date"         prefWidth="130">
+                    <cellValueFactory><PropertyValueFactory property="datePaiement"/></cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+
+        <Region prefHeight="20"/>
+
+        <!-- Forms -->
+        <HBox spacing="16">
+
+            <!-- Add payment -->
+            <VBox HBox.hgrow="ALWAYS" spacing="8"
+                  style="-fx-background-color: #161b22; -fx-border-color: #21262d; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 16 18;">
+                <Label text="AJOUTER UN PAIEMENT" style="-fx-font-size: 10px; -fx-text-fill: #484f58; -fx-font-weight: bold;"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <TextField fx:id="montantField" promptText="Montant (ex: 150.00)" style="-fx-pref-width: 155;"/>
+                    <ComboBox fx:id="methodeCombo"  promptText="Méthode"              style="-fx-pref-width: 130;"/>
+                    <DatePicker fx:id="datePicker"  promptText="Date"                 style="-fx-pref-width: 140;"/>
+                    <Button text="＋ Ajouter" onAction="#addPayment" styleClass="btn-primary"/>
+                </HBox>
+            </VBox>
+
+            <!-- Change status -->
+            <VBox spacing="8"
+                  style="-fx-background-color: #161b22; -fx-border-color: #21262d; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 16 18;">
+                <Label text="MODIFIER STATUT" style="-fx-font-size: 10px; -fx-text-fill: #484f58; -fx-font-weight: bold;"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <ComboBox fx:id="statutCombo" promptText="Nouveau statut" style="-fx-pref-width: 150;"/>
+                    <Button text="✓ Valider"   onAction="#updateStatut"  styleClass="btn-secondary"/>
+                    <Button text="✕ Supprimer" onAction="#deletePayment" styleClass="btn-danger"/>
+                </HBox>
+            </VBox>
+
+        </HBox>
+
+    </VBox>
+</HBox>

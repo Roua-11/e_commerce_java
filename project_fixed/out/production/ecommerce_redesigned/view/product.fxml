@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.ProductController"
+      stylesheets="@/style.css"
+      style="-fx-background-color: #0d1117; -fx-min-width: 800; -fx-min-height: 560;">
+
+    <!-- ══ Sidebar ══ -->
+    <VBox style="-fx-background-color: #161b22; -fx-border-color: transparent #21262d transparent transparent; -fx-border-width: 1; -fx-min-width: 220; -fx-pref-width: 220; -fx-padding: 28 10;" spacing="4">
+        <Label text="🛍 ShopAdmin" style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #58d9c4;"/>
+        <Label text="E-Commerce Manager" style="-fx-font-size: 11px; -fx-text-fill: #484f58; -fx-padding: 0 0 18 0;"/>
+
+        <Label text="NAVIGATION" style="-fx-font-size: 10px; -fx-text-fill: #484f58; -fx-font-weight: bold; -fx-padding: 0 6;"/>
+        <Region prefHeight="6"/>
+
+        <Button text="📦  Livraisons" onAction="#goToDashboard" styleClass="btn-nav"/>
+        <!-- Produits = page active → style surligné, sans onAction -->
+        <Button text="🛍  Produits"
+                style="-fx-background-color: rgba(88,217,196,0.10); -fx-text-fill: #58d9c4; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 10 16; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-cursor: hand; -fx-pref-width: 195; -fx-font-weight: bold;"/>
+        <Button text="💳  Paiements"  onAction="#goToPayments"  styleClass="btn-nav"/>
+
+        <Region VBox.vgrow="ALWAYS"/>
+        <Separator/>
+        <Region prefHeight="8"/>
+        <Button text="⎋  Se déconnecter" onAction="#logout"
+                style="-fx-background-color: transparent; -fx-text-fill: #7d8590; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 10 16; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-cursor: hand; -fx-pref-width: 195;"/>
+    </VBox>
+
+    <!-- ══ Content ══ -->
+    <VBox HBox.hgrow="ALWAYS" spacing="0"
+          style="-fx-background-color: #0d1117; -fx-padding: 36 36;">
+
+        <VBox spacing="4">
+            <Label text="Gestion des Produits" styleClass="title"/>
+            <Label text="Créez, modifiez et supprimez vos produits." style="-fx-text-fill: #7d8590; -fx-font-size: 13px;"/>
+        </VBox>
+
+        <Region prefHeight="22"/>
+
+        <Label text="CATALOGUE PRODUITS" style="-fx-font-size: 10px; -fx-text-fill: #484f58; -fx-font-weight: bold;"/>
+        <Region prefHeight="8"/>
+
+        <TableView fx:id="productTable" VBox.vgrow="ALWAYS" prefHeight="260">
+            <columns>
+                <TableColumn fx:id="colId"       text="ID"             prefWidth="55">
+                    <cellValueFactory><PropertyValueFactory property="id"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colName"     text="Nom du produit" prefWidth="240">
+                    <cellValueFactory><PropertyValueFactory property="name"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colPrice"    text="Prix (DT)"      prefWidth="120">
+                    <cellValueFactory><PropertyValueFactory property="price"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="colQuantity" text="Stock"          prefWidth="100">
+                    <cellValueFactory><PropertyValueFactory property="quantity"/></cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+
+        <Region prefHeight="20"/>
+
+        <VBox spacing="10"
+              style="-fx-background-color: #161b22; -fx-border-color: #21262d; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 18 20;">
+
+            <Label text="AJOUTER / MODIFIER UN PRODUIT" style="-fx-font-size: 10px; -fx-text-fill: #484f58; -fx-font-weight: bold;"/>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <TextField fx:id="nameField"     promptText="Nom du produit"   style="-fx-pref-width: 210;"/>
+                <TextField fx:id="priceField"    promptText="Prix (ex: 29.99)" style="-fx-pref-width: 140;"/>
+                <TextField fx:id="quantityField" promptText="Quantité"         style="-fx-pref-width: 110;"/>
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="＋ Ajouter"   onAction="#addProduct"    styleClass="btn-primary"/>
+                <Button text="✎ Modifier"   onAction="#updateProduct"  styleClass="btn-secondary"/>
+                <Button text="✕ Supprimer"  onAction="#deleteProduct"  styleClass="btn-danger"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="← Accueil"    onAction="#goHome"         styleClass="btn-secondary"/>
+            </HBox>
+        </VBox>
+
+    </VBox>
+</HBox>

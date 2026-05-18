@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<StackPane
+    xmlns:fx="http://javafx.com/fxml"
+    fx:controller="controller.LoginController"
+    stylesheets="@/style.css"
+    style="-fx-background-color: #0d1117;">
+
+    <VBox alignment="CENTER" spacing="0"
+          style="-fx-background-color: #0d1117;">
+
+        <!-- Logo badge -->
+        <Label text="🛍 E-Commerce Manager" styleClass="logo-tag"/>
+
+        <VBox spacing="0" alignment="CENTER"
+              styleClass="login-card"
+              style="-fx-margin: 24 0 0 0;">
+            <VBox.margin><Insets top="24"/></VBox.margin>
+
+            <!-- Title -->
+            <Label text="Connexion" styleClass="login-title"/>
+            <Label text="Entrez vos identifiants pour accéder à votre espace" styleClass="login-subtitle"/>
+
+            <!-- Separator visual -->
+            <Region prefHeight="8"/>
+
+            <!-- Email field -->
+            <Label text="NOM D'UTILISATEUR" styleClass="section-label"/>
+            <TextField fx:id="email" promptText="Entrez votre nom d'utilisateur"
+                       style="-fx-pref-width: 280;"/>
+
+            <Region prefHeight="4"/>
+
+            <!-- Password field -->
+            <Label text="MOT DE PASSE" styleClass="section-label"/>
+            <PasswordField fx:id="password" promptText="••••••••"
+                           style="-fx-pref-width: 280;"/>
+
+            <Region prefHeight="20"/>
+
+            <!-- Login button -->
+            <Button text="Se connecter →" onAction="#login"
+                    styleClass="btn-primary"
+                    style="-fx-pref-width: 280;"/>
+
+            <Region prefHeight="16"/>
+
+            <!-- Divider -->
+            <HBox alignment="CENTER" spacing="10">
+                <Separator HBox.hgrow="ALWAYS"/>
+                <Label text="ou" style="-fx-text-fill: #484f58; -fx-font-size: 12px;"/>
+                <Separator HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <Region prefHeight="14"/>
+
+            <!-- Signup link -->
+            <HBox alignment="CENTER" spacing="6">
+                <Label text="Pas encore de compte ?" style="-fx-text-fill: #7d8590; -fx-font-size: 12px;"/>
+                <Hyperlink text="Créer un compte" onAction="#goToSignup"/>
+            </HBox>
+
+        </VBox>
+
+        <!-- Footer -->
+        <Label text="© 2025 E-Commerce Manager" style="-fx-text-fill: #484f58; -fx-font-size: 11px; -fx-padding: 20 0 0 0;"/>
+
+    </VBox>
+</StackPane>

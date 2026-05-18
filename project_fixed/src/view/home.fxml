@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.HomeController"
+      stylesheets="@/style.css"
+      style="-fx-background-color: #0d1117; -fx-min-width: 750; -fx-min-height: 520;">
+
+    <!-- ══ Sidebar ══ -->
+    <VBox style="-fx-background-color: #161b22; -fx-border-color: transparent #21262d transparent transparent; -fx-border-width: 1; -fx-min-width: 220; -fx-pref-width: 220; -fx-padding: 28 10;" spacing="4">
+        <Label text="🛍 ShopAdmin" style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #58d9c4;"/>
+        <Label text="E-Commerce Manager" style="-fx-font-size: 11px; -fx-text-fill: #484f58; -fx-padding: 0 0 18 0;"/>
+
+        <Label text="NAVIGATION" style="-fx-font-size: 10px; -fx-text-fill: #484f58; -fx-font-weight: bold; -fx-padding: 0 6;"/>
+        <Region prefHeight="6"/>
+
+        <Button fx:id="btnDashboard" text="📦  Livraisons"  onAction="#goToDashboard" styleClass="btn-nav"/>
+        <Button fx:id="btnProducts"  text="🛍  Produits"    onAction="#goToProducts"  styleClass="btn-nav"/>
+        <Button fx:id="btnPayments"  text="💳  Paiements"   onAction="#goToPayments"  styleClass="btn-nav"/>
+
+        <Region VBox.vgrow="ALWAYS"/>
+        <Separator/>
+        <Region prefHeight="8"/>
+        <Hyperlink text="⎋  Se déconnecter" onAction="#logout"
+                   style="-fx-text-fill: #7d8590; -fx-padding: 10 16; -fx-font-size: 13px;"/>
+    </VBox>
+
+    <!-- ══ Main Content ══ -->
+    <VBox HBox.hgrow="ALWAYS" spacing="0"
+          style="-fx-background-color: #0d1117; -fx-padding: 40 40;">
+
+        <VBox spacing="4">
+            <Label text="Tableau de bord" styleClass="title"/>
+            <Label text="Bienvenue ! Sélectionnez une section à gérer." style="-fx-text-fill: #7d8590; -fx-font-size: 13px;"/>
+        </VBox>
+
+        <Region prefHeight="20"/>
+        <Separator/>
+        <Region prefHeight="24"/>
+
+        <Label text="ACCÈS RAPIDE" style="-fx-font-size: 10px; -fx-text-fill: #484f58; -fx-font-weight: bold;"/>
+        <Region prefHeight="12"/>
+
+        <Button text="📦   Gestion des Livraisons" onAction="#goToDashboard" styleClass="home-btn"/>
+        <Region prefHeight="10"/>
+        <Button text="🛍   Gestion des Produits"   onAction="#goToProducts"  styleClass="home-btn"/>
+        <Region prefHeight="10"/>
+        <Button text="💳   Gestion des Paiements"  onAction="#goToPayments"  styleClass="home-btn"/>
+
+        <Region VBox.vgrow="ALWAYS"/>
+        <HBox>
+            <Label text="Version 1.0  •  Base de données : ecommerce_db" style="-fx-text-fill: #30363d; -fx-font-size: 11px;"/>
+        </HBox>
+    </VBox>
+</HBox>
